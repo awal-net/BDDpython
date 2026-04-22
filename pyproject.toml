@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "test-automation-framework"
+version = "0.1.0"
+description = "Web and API test automation framework using pytest, Playwright, and Behave"
+authors = [{name = "Your Name"}]
+dependencies = [
+    "pytest",
+    "playwright",
+    "behave",
+    "requests",
+    "pytest-html",
+    "behave-html-formatter",
+    "behave-html-pretty",
+    "allure-pytest",
+    "allure-behave",
+    "pyyaml"
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--html=reports/pytest_report.html --self-contained-html --alluredir=reports/allure-results"
+
+[tool.behave]
+paths = ["tests/features"]
+steps = ["tests/steps"]

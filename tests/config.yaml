@@ -1,0 +1,39 @@
+environments:
+  dev:
+    base_url: "https://dev.example.com"
+    api_url: "https://jsonplaceholder.typicode.com"
+    browser: "chromium"
+    headless: false
+
+  staging:
+    base_url: "https://staging.example.com"
+    api_url: "https://jsonplaceholder.typicode.com"
+    browser: "chromium"
+    headless: true
+
+  prod:
+    base_url: "https://example.com"
+    api_url: "https://jsonplaceholder.typicode.com"
+    browser: "chromium"
+    headless: true
+
+users:
+  admin:
+    username: "admin@example.com"
+    password: "${ADMIN_PASSWORD}"  # Use environment variable
+
+  testuser:
+    username: "testuser@example.com"
+    password: "${TEST_PASSWORD}"
+
+  api_user:
+    username: "api@example.com"
+    password: "${API_PASSWORD}"
+    api_key: "${API_KEY}"
+
+# Test data
+test_data:
+  new_user:
+    name: "John Doe"
+    username: "johndoe"
+    email: "john@example.com"
